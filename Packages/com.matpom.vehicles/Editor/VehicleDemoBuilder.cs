@@ -90,7 +90,7 @@ namespace MatPom.Vehicles.Editor
                     EditorCurveBinding.FloatCurve("", typeof(VehicleChoreography), nameof(VehicleChoreography.progress)),
                     AnimationCurve.Linear(0f, 0f, 8f, 1f));
                 AssetDatabase.CreateAsset(clip, clipPath);
-                AssetDatabase.SaveAssets();
+                // CreateAsset and SaveAsPrefabAsset persist only the newly generated assets.
                 complete = true;
                 return prefabPath;
             }
