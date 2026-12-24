@@ -1,0 +1,18 @@
+schema_version: 1
+template_version: "1.0.0"
+repository_type: lib
+component_id: lib-vehicles
+programme: null
+owner: MatPomGit
+updated: 2026-12-24
+lifecycle: development
+# Odbiór Unity i wydania pozostaje NOT_RUN.
+evidence_status: not_run
+device_validation_status: not_run
+pages_status: not_configured
+release_status: not_released
+source_version: 0.1.0
+next_action: clean_import_editmode_and_consumer_validation
+blockers:
+  - unity_editor_validation
+  - verify_third_party_rights_and_release_approval

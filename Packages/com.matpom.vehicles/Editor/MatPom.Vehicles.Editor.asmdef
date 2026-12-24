@@ -1,0 +1,7 @@
+{
+  "name": "MatPom.Vehicles.Editor",
+  "rootNamespace": "MatPom.Vehicles.Editor",
+  "references": ["MatPom.Vehicles.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": false
+}
