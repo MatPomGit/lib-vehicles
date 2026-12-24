@@ -90,6 +90,52 @@ namespace MatPom.Vehicles.Tests
         }
 
         [Test]
+        public void DemoGenerationDoesNotSaveUnrelatedOrOverwriteExistingAssets()
+        {
+            string fixturePath = "Assets/VehicleIsolation-" + System.Guid.NewGuid().ToString("N") + ".anim";
+            var unrelated = new AnimationClip { frameRate = 24f };
+            string firstFolder = null, secondFolder = null;
+            try
+            {
+                AssetDatabase.CreateAsset(unrelated, fixturePath);
+                AssetDatabase.SaveAssetIfDirty(unrelated);
+                byte[] original = File.ReadAllBytes(fixturePath);
+                unrelated.frameRate = 48f;
+                EditorUtility.SetDirty(unrelated);
+                Assert.That(EditorUtility.IsDirty(unrelated), Is.True);
+
+                firstFolder = Path.GetDirectoryName(VehicleDemoBuilder.CreateDemoAsset());
+                Assert.That(EditorUtility.IsDirty(unrelated), Is.True);
+                CollectionAssert.AreEqual(original, File.ReadAllBytes(fixturePath));
+
+                // Preserve both authored edits and every other asset of the first generation.
+                string firstClipPath = firstFolder.Replace('\\', '/') + "/Drive.anim";
+                var firstClip = AssetDatabase.LoadAssetAtPath<AnimationClip>(firstClipPath);
+                firstClip.frameRate = 15f;
+                EditorUtility.SetDirty(firstClip);
+                AssetDatabase.SaveAssetIfDirty(firstClip);
+                string[] files = Directory.GetFiles(firstFolder);
+                byte[][] bytes = System.Array.ConvertAll(files, File.ReadAllBytes);
+
+                secondFolder = Path.GetDirectoryName(VehicleDemoBuilder.CreateDemoAsset());
+                Assert.That(secondFolder, Is.Not.EqualTo(firstFolder));
+                Assert.That(EditorUtility.IsDirty(unrelated), Is.True);
+                Assert.That(unrelated.frameRate, Is.EqualTo(48f));
+                CollectionAssert.AreEqual(original, File.ReadAllBytes(fixturePath));
+                CollectionAssert.AreEquivalent(files, Directory.GetFiles(firstFolder));
+                for (int i = 0; i < files.Length; i++)
+                    CollectionAssert.AreEqual(bytes[i], File.ReadAllBytes(files[i]), files[i]);
+            }
+            finally
+            {
+                if (secondFolder != null) AssetDatabase.DeleteAsset(secondFolder.Replace('\\', '/'));
+                if (firstFolder != null) AssetDatabase.DeleteAsset(firstFolder.Replace('\\', '/'));
+                AssetDatabase.DeleteAsset(fixturePath);
+                if (unrelated && !AssetDatabase.Contains(unrelated)) Object.DestroyImmediate(unrelated);
+            }
+        }
+
+        [Test]
         public void DemoPrefabAndClipAreLocalAndPassive()
         {
             string prefabPath = VehicleDemoBuilder.CreateDemoAsset();
