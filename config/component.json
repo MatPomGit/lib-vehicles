@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "template_version": "1.0.0",
+  "type": "lib",
+  "component_id": "lib-vehicles",
+  "display_name": "MatPom Vehicles",
+  "version": "0.1.0",
+  "release_status": "development",
+  "owner": "MatPomGit",
+  "license_spdx": "Apache-2.0",
+  "language": "C#",
+  "distribution_kind": "upm",
+  "package_identifier": "com.matpom.vehicles",
+  "source_paths": [
+    "Packages/com.matpom.vehicles"
+  ],
+  "api_contract": "config/api.json",
+  "dependencies": [
+    {
+      "name": "com.unity.modules.animation",
+      "version": "1.0.0"
+    },
+    {
+      "name": "com.unity.modules.physics",
+      "version": "1.0.0"
+    }
+  ],
+  "peer_dependencies": [
+    {
+      "name": "Unity",
+      "version": "6000.7"
+    }
+  ],
+  "consumers": [],
+  "supported_platforms": [
+    "Unity Editor 6000.7 Windows"
+  ],
+  "compatibility": [
+    {
+      "environment": "Unity Editor 6000.7",
+      "status": "NOT_RUN"
+    }
+  ],
+  "repository_url": "https://github.com/MatPomGit/lib-vehicles",
+  "documentation_url": "https://github.com/MatPomGit/lib-vehicles/tree/main/docs",
+  "published_package_url": null,
+  "dependency_lockfiles": []
+}

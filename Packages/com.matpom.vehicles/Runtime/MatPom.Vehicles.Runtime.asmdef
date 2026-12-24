@@ -1,0 +1,5 @@
+{
+  "name": "MatPom.Vehicles.Runtime",
+  "rootNamespace": "MatPom.Vehicles",
+  "autoReferenced": true
+}

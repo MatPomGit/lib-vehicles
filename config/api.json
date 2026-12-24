@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "com.matpom.vehicles",
+  "api_version": "0.1.0",
+  "stability": "experimental",
+  "public_entrypoints": [
+    "MatPom.Vehicles.RouteSampler.TrySample",
+    "MatPom.Vehicles.VehicleChoreography",
+    "MatPom.Vehicles.VehicleChoreography.TryApplyPose",
+    "MatPom.Vehicles.Editor.VehicleDemoBuilder.CreateDemoAsset",
+    "MatPom.Vehicles.Editor.VehicleDemoBuilder.GenerateDemo",
+    "MatPom.Vehicles.Editor.VehicleDemoBuilder.PlaceDemo"
+  ],
+  "serialization_contracts": [
+    "VehicleChoreography: points in route-local coordinates, normalized progress, visualRoot and wheel references with radius, axis and rest local rotation",
+    "Generated DeliveryVan.prefab and Drive.anim, CameraAnchor transform; authoring assets remain local"
+  ],
+  "breaking_change_policy": "major_version_with_migration_guide",
+  "deprecation_policy": "documented_before_removal",
+  "runtime_requirements": [
+    "Unity 6000.7"
+  ]
+}
